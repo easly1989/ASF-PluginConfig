@@ -147,10 +147,14 @@ case "$page" in
 	*) fail "/plugin-config/ did not return the plugin's page" ;;
 esac
 
-# The page is blank without its scripts and style, so a zip missing them must fail here
-curl -fsS --max-time 20 "${ipc}/plugin-config/app.js" | grep -q 'asf-plugin-config.ipc-password' || fail "app.js is not served"
-curl -fsS --max-time 20 "${ipc}/plugin-config/form.js" | grep -q 'SchemaForm' || fail "form.js is not served"
-curl -fsS --max-time 20 "${ipc}/plugin-config/app.css" | grep -q -- '--accent' || fail "app.css is not served"
+# The page is blank without its scripts and style, so a zip missing them must fail here. Each file is read whole before
+# grep looks at it: grep -q quits at the first match and, with pipefail, a curl still writing would fail the pipe
+asset=$(curl -fsS --max-time 20 "${ipc}/plugin-config/app.js") || fail "app.js is not served"
+case "$asset" in *asf-plugin-config.ipc-password*) ;; *) fail "app.js is not served" ;; esac
+asset=$(curl -fsS --max-time 20 "${ipc}/plugin-config/form.js") || fail "form.js is not served"
+case "$asset" in *SchemaForm*) ;; *) fail "form.js is not served" ;; esac
+asset=$(curl -fsS --max-time 20 "${ipc}/plugin-config/app.css") || fail "app.css is not served"
+case "$asset" in *--accent*) ;; *) fail "app.css is not served" ;; esac
 echo "OK: app.js, form.js and app.css served"
 case "$page" in
 	*'id="update"'*) echo "OK: the page has the update button" ;;
@@ -253,7 +257,8 @@ config = json.load(open(sys.argv[1], encoding="utf-8"))
 assert config["OtherPlugin"] == [1, "two", 76561198012345678] and config["DemoNotifier"]["Unknown"] == 1, config
 print("OK: the raw save wrote its key into smoke.json and left the rest")
 PY
-curl -fsS --max-time 20 -H "Authentication: ${password}" "${raw}/Bots/smoke/OtherPlugin" | grep -q '76561198012345678' || fail "the raw read did not return the SteamID64 exactly"
+asset=$(curl -fsS --max-time 20 -H "Authentication: ${password}" "${raw}/Bots/smoke/OtherPlugin") || fail "the raw read did not return the SteamID64 exactly"
+case "$asset" in *76561198012345678*) ;; *) fail "the raw read did not return the SteamID64 exactly" ;; esac
 echo "OK: the raw read returns a number past 2^53 as written"
 sleep 2
 
@@ -345,7 +350,8 @@ EOF
 start_asf asf3.out ""
 grep -q 'AllowWritesWithoutIPCPassword is on and IPCPassword is empty' "$work/asf3.out" || fail "ASF did not log the opt-in warning"
 echo "OK: the opt-in warning is logged at start-up"
-curl -fsS --max-time 20 "${ipc}/Api/PluginConfig" | grep -q '"WritesWithoutPassword":true' || fail "the host does not report writes without a password"
+asset=$(curl -fsS --max-time 20 "${ipc}/Api/PluginConfig") || fail "the host does not report writes without a password"
+case "$asset" in *'"WritesWithoutPassword":true'*) ;; *) fail "the host does not report writes without a password" ;; esac
 echo "OK: the host reports writes without a password"
 # The opt-in leaves protection to the network, which DNS rebinding can cross: unmasked values need a real password
 for path in Raw/Global Raw/Global/OtherPlugin Raw/Bots/smoke Raw/Bots/smoke/OtherPlugin; do

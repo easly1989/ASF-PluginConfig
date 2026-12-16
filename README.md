@@ -20,7 +20,7 @@ JSON, and has a button that asks ASF to update plugins. See the [changelog](CHAN
    ASF bans an address for an hour after 5 wrong passwords; the page stores the password for the browser tab only
    after ASF accepts it.
 
-Requires ASF 6.3.11.7 or later, with IPC enabled. A plugin references the exact ASF version it was built against and ASF refuses to load it on an older one, so each ASF bump raises this minimum.
+Requires ASF 7.0.0.12 or later, with IPC enabled. A plugin references the exact ASF version it was built against and ASF refuses to load it on an older one, so each ASF bump raises this minimum.
 
 Saving needs `IPCPassword` set in `ASF.json`. If ASF's IPC is reachable only from your LAN or a VPN and you prefer not to set one, see [Saving without `IPCPassword`](#saving-without-ipcpassword).
 
@@ -270,7 +270,7 @@ after a short delay, on a `JsonException`.
 
 ## Build
 
-Requires the .NET 10 SDK. Clone with submodules: `git clone --recursive`.
+Requires the .NET 11 SDK. Clone with submodules: `git clone --recursive`.
 
 - Build: `dotnet build -c Release`
 - Test: `dotnet test ASFPluginConfig.Tests -c Release`

@@ -35,7 +35,7 @@ internal sealed class ASFPluginConfig : IASF, IGitHubPluginUpdates, IWebInterfac
 	public Version Version => typeof(ASFPluginConfig).Assembly.GetName().Version ?? throw new InvalidOperationException(nameof(Version));
 	public string WebPath => PageWebPath;
 
-	public Task OnASFInit(IReadOnlyDictionary<string, JsonElement>? additionalConfigProperties = null) {
+	public Task OnASFInit(IReadOnlyDictionary<string, JsonElement>? additionalConfigProperties = null, CancellationToken cancellationToken = default) {
 		if (HostSettings.Load(additionalConfigProperties) is { } warning) {
 			ASF.ArchiLogger.LogGenericWarning(warning);
 		}
@@ -47,7 +47,7 @@ internal sealed class ASFPluginConfig : IASF, IGitHubPluginUpdates, IWebInterfac
 		return Task.CompletedTask;
 	}
 
-	public Task OnLoaded() {
+	public Task OnLoaded(CancellationToken cancellationToken = default) {
 		// ASF loads every plugin assembly before it calls OnLoaded, so the scan sees them all. A throw here would make ASF
 		// drop the whole plugin, so a failed scan leaves the catalog marked failed instead: no form, and no raw access
 		lock (LoadGate) {

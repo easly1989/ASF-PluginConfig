@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+Built against ASF 7.0.0.12 and the .NET 11 SDK. Requires ASF 7.0.0.12 or later; ASF 6 is no longer supported.
+
+### Changed
+
+- Breaking: ASF 6 is no longer supported.
+- `OnLoaded` and `OnASFInit` take the cancellation token that ASF 7 passes.
+
 ## 1.1.0.0 - 2026-11-05
 
 Adds a settings file per plugin, storage standard v1 ([#31](https://github.com/easly1989/ASF-PluginConfig/issues/31)), and a new look for the `/plugin-config/` page ([#32](https://github.com/easly1989/ASF-PluginConfig/pull/32)). Requires ASF 6.3.11.7 or later.

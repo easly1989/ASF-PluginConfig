@@ -91,7 +91,7 @@ jobs:
 
         for dir in asf/*/; do
             echo "== ${dir}"
-            dotnet tools/TrimCheck/bin/Release/net10.0/TrimCheck.dll "$dir" out/plugin/ASFPluginConfig.dll
+            dotnet tools/TrimCheck/bin/Release/net11.0/TrimCheck.dll "$dir" out/plugin/ASFPluginConfig.dll
         done
 
     - name: Smoke test in the trimmed linux-x64 build

@@ -6,6 +6,7 @@ Built against ASF 7.0.0.12 and the .NET 11 SDK. Requires ASF 7.0.0.12 or later; 
 
 ### Changed
 
+- Breaking: ASF 6 is no longer supported.
 - `OnLoaded` and `OnASFInit` take the cancellation token that ASF 7 passes.
 
 ## 1.1.0.0 - 2026-11-05

@@ -36,10 +36,17 @@
 	function size() {
 		if (!frame) return;
 		const footer = document.querySelector(".content .footer");
-		frame.style.height = `${Math.max(300, window.innerHeight - frame.getBoundingClientRect().top - (footer ? footer.offsetHeight : 0))}px`;
+		const top = frame.getBoundingClientRect().top + window.scrollY;
+		frame.style.height = `${Math.max(300, window.innerHeight - top - (footer ? footer.offsetHeight : 0))}px`;
 	}
 
 	function open(event) {
+		// A click that asks for a new tab or window keeps its meaning: the href is the real page
+		if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+
+		const content = document.querySelector(".content");
+		if (!content) return;
+
 		event.preventDefault();
 		if (frame) return;
 
@@ -51,7 +58,6 @@
 			// No stored password or blocked storage: the page asks for it
 		}
 
-		const content = document.querySelector(".content");
 		hidden = [...content.children].filter(child => child.tagName === "MAIN");
 		hidden.forEach(child => { child.style.display = "none"; });
 
@@ -68,20 +74,26 @@
 		size();
 	}
 
-	function close() {
+	// restore is false when ASF-ui moved on by itself (back button, a redirect): its router already drew the new view and marked
+	// the entry for it, so only the frame goes
+	function close(restore = true) {
 		if (!frame) return;
 
 		frame.remove();
 		frame = null;
 		hidden.forEach(child => { child.style.display = ""; });
+		hidden = [];
 		link.classList.remove("navigation-link--active");
 		document.querySelectorAll("[data-plugin-config-was-active]").forEach(other => {
-			other.classList.add("navigation-link--active", "router-link-exact-active");
+			if (restore) other.classList.add("navigation-link--active", "router-link-exact-active");
 			delete other.dataset.pluginConfigWasActive;
 		});
 	}
 
 	function install() {
+		// ASF-ui drew a view of its own while the frame is open: the router moved, so the frame must not stay beside it
+		if (frame && [...document.querySelectorAll(".content > main")].some(main => !hidden.includes(main))) close(false);
+
 		if (document.querySelector("[data-plugin-config]")) return;
 
 		const template = lastConfigurationLink();
@@ -99,6 +111,18 @@
 	window.addEventListener("resize", size);
 
 	// The side navigation is drawn by ASF-ui after this script runs, and again after a sign-in
-	new MutationObserver(install).observe(document.documentElement, { childList: true, subtree: true });
-	install();
+	// If ASF-ui's markup differs from what this expects, give up quietly: ASF-ui must keep working without the entry
+	const observer = new MutationObserver(() => {
+		try {
+			install();
+		} catch {
+			observer.disconnect();
+		}
+	});
+	observer.observe(document.documentElement, { childList: true, subtree: true });
+	try {
+		install();
+	} catch {
+		observer.disconnect();
+	}
 })();

@@ -25,12 +25,15 @@ internal sealed class MenuEntryStartupFilter : IStartupFilter {
 	internal static string? WithScriptTag(string html) {
 		int headEnd = html.IndexOf(HeadEnd, StringComparison.OrdinalIgnoreCase);
 
-		return headEnd < 0 ? null : html.Insert(headEnd, ScriptTag);
+		return (headEnd < 0) || html.Contains(ScriptTag, StringComparison.Ordinal) ? null : html.Insert(headEnd, ScriptTag);
 	}
 
-	private static async Task Inject(HttpContext context, RequestDelegate next) {
-		// Page loads only: ASF-ui's own files, the API and this plugin's page stay as ASF serves them
-		if (!HttpMethods.IsGet(context.Request.Method) || context.Request.Path.StartsWithSegments("/Api", StringComparison.OrdinalIgnoreCase) || context.Request.Path.StartsWithSegments(ASFPluginConfig.PageWebPath, StringComparison.OrdinalIgnoreCase) || !context.Request.Headers.Accept.ToString().Contains("text/html", StringComparison.OrdinalIgnoreCase)) {
+	// The trimmed ASF has no Path.HasExtension, so the last segment is looked at by hand
+	private static bool HasExtension(string? path) => path is not null && path.LastIndexOf('.', StringComparison.Ordinal) > path.LastIndexOf('/', StringComparison.Ordinal);
+
+	internal static async Task Inject(HttpContext context, RequestDelegate next) {
+		// Page loads only: ASF-ui's routes. Files (a path with an extension), the API and this plugin's page stay as ASF serves them
+		if (!HttpMethods.IsGet(context.Request.Method) || HasExtension(context.Request.Path.Value) || context.Request.Path.StartsWithSegments("/Api", StringComparison.OrdinalIgnoreCase) || context.Request.Path.StartsWithSegments(ASFPluginConfig.PageWebPath, StringComparison.OrdinalIgnoreCase) || !context.Request.Headers.Accept.ToString().Contains("text/html", StringComparison.OrdinalIgnoreCase)) {
 			await next(context).ConfigureAwait(false);
 
 			return;
@@ -61,7 +64,7 @@ internal sealed class MenuEntryStartupFilter : IStartupFilter {
 
 			// A copy cached with the tag must not match the file served without it, should the option be turned off later
 			if (context.Response.Headers.ETag.ToString() is { Length: > 0 } etag) {
-				context.Response.Headers.ETag = $"W/\"{etag.Trim('"')}-plugin-config\"";
+				context.Response.Headers.ETag = $"W/\"{(etag.StartsWith("W/", StringComparison.Ordinal) ? etag[2..] : etag).Trim('"')}-plugin-config\"";
 			}
 		}
 

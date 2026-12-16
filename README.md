@@ -72,7 +72,7 @@ plugin") under Configuration. Clicking it shows this page in ASF-ui's content ar
 handed to the page, so nothing is asked twice. The page stays at `/plugin-config/` too, and refuses to be framed by any
 other origin.
 
-The script reads ASF-ui's page structure and style classes, which ASF-ui does not promise to keep. If an ASF-ui update
+The entry needs ASF at the web root: with a Kestrel `PathBase` the script tag does not resolve and there is no entry (the page itself still works at its own address). The script reads ASF-ui's page structure and style classes, which ASF-ui does not promise to keep. If an ASF-ui update
 breaks the entry, turn it off in `ASF.json` and restart ASF; nothing else changes:
 
 ```json

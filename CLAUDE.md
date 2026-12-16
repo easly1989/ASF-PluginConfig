@@ -8,7 +8,7 @@ host serves a page at `/plugin-config/` that builds forms from it and writes the
 
 Mirrors JustArchiNET's `ASF-PluginTemplate`, like `easly1989/ASF-Notifier`:
 
-- `ArchiSteamFarm/`: git submodule pinned to the ASF release tag we build against (6.3.11.7); `.github/workflows/bump-asf-reference.yml` moves the `.gitmodules` branch and the pointer together, after a green build and test.
+- `ArchiSteamFarm/`: git submodule pinned to the ASF release tag we build against (7.0.0.12); `.github/workflows/bump-asf-reference.yml` moves the `.gitmodules` branch and the pointer together, after a green build and test.
 - `ASFPluginConfig/`: the plugin project. Assembly and plugin name `ASFPluginConfig`. `www/` is the static page ASF
   serves through `IWebInterface`.
 - `ASFPluginConfig.Tests/`: MSTest unit tests.
@@ -17,7 +17,7 @@ Mirrors JustArchiNET's `ASF-PluginTemplate`, like `easly1989/ASF-Notifier`:
 
 ## Commands
 
-Requires the .NET 10 SDK. Clone with submodules.
+Requires the .NET 11 SDK. Clone with submodules.
 
 - Build: `dotnet build -c Release`
 - Test: `dotnet test ASFPluginConfig.Tests -c Release`

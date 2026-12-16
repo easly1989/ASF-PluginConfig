@@ -40,6 +40,36 @@ internal sealed class HostSettingsTests {
 	}
 
 	[TestMethod]
+	internal void TheMenuEntryIsOnUnlessTurnedOff() {
+		Assert.IsNull(HostSettings.Load(null));
+		Assert.IsTrue(HostSettings.InjectMenuEntry);
+
+		Assert.IsNull(HostSettings.Load(Settings("""{ "ASFPluginConfig": { "InjectMenuEntry": false } }""")));
+		Assert.IsFalse(HostSettings.InjectMenuEntry);
+
+		Assert.IsNull(HostSettings.Load(Settings("""{ "ASFPluginConfig": { "InjectMenuEntry": true } }""")));
+		Assert.IsTrue(HostSettings.InjectMenuEntry);
+	}
+
+	[TestMethod]
+	internal void AMenuEntryValueThatIsNotABooleanStaysOnAndWarns() {
+		string? warning = HostSettings.Load(Settings("""{ "ASFPluginConfig": { "InjectMenuEntry": "no", "AllowWritesWithoutIPCPassword": "yes" } }"""));
+
+		Assert.IsTrue(HostSettings.InjectMenuEntry);
+		Assert.IsNotNull(warning);
+		Assert.Contains("InjectMenuEntry", warning);
+		Assert.Contains("AllowWritesWithoutIPCPassword", warning, "one bad value must not hide the other's warning");
+	}
+
+	[TestMethod]
+	internal void TheScriptTagGoesInTheHeadAndNowhereElse() {
+		string? html = MenuEntryStartupFilter.WithScriptTag("<html><head><title>ASF</title></head><body><div id=\"app\"></div></body></html>");
+
+		Assert.AreEqual($"<html><head><title>ASF</title>{MenuEntryStartupFilter.ScriptTag}</head><body><div id=\"app\"></div></body></html>", html);
+		Assert.IsNull(MenuEntryStartupFilter.WithScriptTag("{ \"not\": \"html\" }"));
+	}
+
+	[TestMethod]
 	internal void TheHostShipsAValidSchemaForItsOwnSetting() {
 		List<string> errors = [];
 

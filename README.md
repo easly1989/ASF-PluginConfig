@@ -18,7 +18,8 @@ JSON, and has a button that asks ASF to update plugins. See the [changelog](CHAN
 3. Restart ASF.
 4. Open `http://<asf-host>:1242/plugin-config/` (with the trailing slash) and enter ASF's IPC password when asked.
    ASF bans an address for an hour after 5 wrong passwords; the page stores the password for the browser tab only
-   after ASF accepts it.
+   after ASF accepts it. ASF's own web interface also gets a "Plugin settings" entry under Configuration that opens the
+   page inside it, see [The sidebar entry](#the-sidebar-entry).
 
 Requires ASF 7.0.0.12 or later, with IPC enabled. A plugin references the exact ASF version it was built against and ASF refuses to load it on an older one, so each ASF bump raises this minimum.
 
@@ -62,6 +63,21 @@ Raw values are shown as stored, so a secret in a plugin's key is visible to anyo
 
 <img src="https://github.com/easly1989/ASF-PluginConfig/blob/c361d19338361fc310c44ed726a9d7ed8c229bd4/1.0.0.0/raw-editor-desktop.png?raw=true" alt="The raw JSON card with a key open for editing" width="420">
 <img src="https://github.com/easly1989/ASF-PluginConfig/blob/c361d19338361fc310c44ed726a9d7ed8c229bd4/1.0.0.0/raw-editor-phone.png?raw=true" alt="The raw JSON card on a phone" width="180">
+
+### The sidebar entry
+
+ASF-ui, ASF's web interface, has no extension point for plugins. The host adds one script tag to its `index.html` as ASF
+serves it, and that script (`/plugin-config/menu.js`) adds a "Plugin settings" entry (in Italian: "Configurazione
+plugin") under Configuration. Clicking it shows this page in ASF-ui's content area; the IPC password you gave ASF-ui is
+handed to the page, so nothing is asked twice. The page stays at `/plugin-config/` too, and refuses to be framed by any
+other origin.
+
+The script reads ASF-ui's page structure and style classes, which ASF-ui does not promise to keep. If an ASF-ui update
+breaks the entry, turn it off in `ASF.json` and restart ASF; nothing else changes:
+
+```json
+{ "ASFPluginConfig": { "InjectMenuEntry": false } }
+```
 
 ### Saving without `IPCPassword`
 

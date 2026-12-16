@@ -4,6 +4,10 @@
 
 Built against ASF 7.0.0.12 and the .NET 11 SDK. Requires ASF 7.0.0.12 or later; ASF 6 is no longer supported.
 
+### Added
+
+- A "Plugin settings" entry in ASF-ui's sidebar, under Configuration, that opens this page inside ASF-ui. ASF-ui has no extension point, so the host adds one script tag to its `index.html` (`InjectMenuEntry` in the `ASFPluginConfig` key of `ASF.json`, on by default, turns it off). The page may now be framed by its own origin and still refuses every other.
+
 ### Changed
 
 - Breaking: ASF 6 is no longer supported.

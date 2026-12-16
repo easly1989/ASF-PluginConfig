@@ -1,8 +1,20 @@
 "use strict";
 
-// Another site must not be able to frame this page and click through it for a visitor. Comparing the windows needs no
-// access to the framing page, so it works across origins; stopping here leaves the page with nothing to run
-if (window.top !== window.self) {
+// Another site must not be able to frame this page and click through it for a visitor. ASF-ui's sidebar entry frames it,
+// from the same origin; any other ancestor, or one whose origin cannot be read, is refused
+function framedByAnotherOrigin() {
+	for (let w = window; w !== w.parent; w = w.parent) {
+		try {
+			if (w.parent.location.origin !== location.origin) return true;
+		} catch {
+			return true;
+		}
+	}
+
+	return false;
+}
+
+if (framedByAnotherOrigin()) {
 	document.body.replaceChildren(Object.assign(document.createElement("p"), { textContent: "This page cannot be shown inside another page. Open it in its own tab." }));
 
 	throw new Error("framed");

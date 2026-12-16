@@ -147,11 +147,22 @@ case "$page" in
 	*) fail "/plugin-config/ did not return the plugin's page" ;;
 esac
 
-# The page is blank without its scripts and style, so a zip missing them must fail here
-curl -fsS --max-time 20 "${ipc}/plugin-config/app.js" | grep -q 'asf-plugin-config.ipc-password' || fail "app.js is not served"
-curl -fsS --max-time 20 "${ipc}/plugin-config/form.js" | grep -q 'SchemaForm' || fail "form.js is not served"
-curl -fsS --max-time 20 "${ipc}/plugin-config/app.css" | grep -q -- '--accent' || fail "app.css is not served"
+# The page is blank without its scripts and style, so a zip missing them must fail here. Each file is read whole before
+# grep looks at it: grep -q quits at the first match and, with pipefail, a curl still writing would fail the pipe
+asset=$(curl -fsS --max-time 20 "${ipc}/plugin-config/app.js") || fail "app.js is not served"
+case "$asset" in *asf-plugin-config.ipc-password*) ;; *) fail "app.js is not served" ;; esac
+asset=$(curl -fsS --max-time 20 "${ipc}/plugin-config/form.js") || fail "form.js is not served"
+case "$asset" in *SchemaForm*) ;; *) fail "form.js is not served" ;; esac
+asset=$(curl -fsS --max-time 20 "${ipc}/plugin-config/app.css") || fail "app.css is not served"
+case "$asset" in *--accent*) ;; *) fail "app.css is not served" ;; esac
 echo "OK: app.js, form.js and app.css served"
+
+# The sidebar entry: ASF-ui's index.html carries the script tag, and the script itself is served
+index=$(curl -fsS --max-time 20 -H 'Accept: text/html' "${ipc}/") || fail "ASF-ui's index.html is not served"
+case "$index" in *'/plugin-config/menu.js'*) ;; *) fail "ASF-ui's index.html has no script tag for the sidebar entry" ;; esac
+asset=$(curl -fsS --max-time 20 "${ipc}/plugin-config/menu.js") || fail "menu.js is not served"
+case "$asset" in *data-plugin-config*) ;; *) fail "menu.js is not served" ;; esac
+echo "OK: ASF-ui's index.html carries the sidebar entry's script"
 case "$page" in
 	*'id="update"'*) echo "OK: the page has the update button" ;;
 	*) fail "the page lacks the update button" ;;

@@ -7,13 +7,16 @@ using System.Threading.Tasks;
 using ArchiSteamFarm.Core;
 using ArchiSteamFarm.Plugins.Interfaces;
 using JetBrains.Annotations;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace ASFPluginConfig;
 
 // ASF exports every IPlugin type by convention, no [Export] attribute needed
 #pragma warning disable CA1812 // ASF uses this class during runtime
 [UsedImplicitly]
-internal sealed class ASFPluginConfig : IASF, IGitHubPluginUpdates, IWebInterface {
+internal sealed class ASFPluginConfig : IASF, IGitHubPluginUpdates, IWebInterface, IWebServiceProvider {
 	internal const string PageWebPath = "/plugin-config";
 
 	private static readonly Lock LoadGate = new();
@@ -45,6 +48,15 @@ internal sealed class ASFPluginConfig : IASF, IGitHubPluginUpdates, IWebInterfac
 		}
 
 		return Task.CompletedTask;
+	}
+
+	// Nothing to add after ASF's own static files: the menu entry needs a middleware in front of them, see MenuEntry.cs
+	public void OnConfiguringEndpoints(IApplicationBuilder app) { }
+
+	public void OnConfiguringServices(IServiceCollection services) {
+		if (HostSettings.InjectMenuEntry) {
+			services.AddSingleton<IStartupFilter, MenuEntryStartupFilter>();
+		}
 	}
 
 	public Task OnLoaded(CancellationToken cancellationToken = default) {

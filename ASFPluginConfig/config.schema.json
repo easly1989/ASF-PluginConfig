@@ -10,6 +10,12 @@
 				"default": false,
 				"title": "Allow saving without IPCPassword",
 				"description": "Off by default: saving needs IPCPassword in ASF.json. Turn it on only when ASF's IPC is reachable from a trusted network alone (LAN or VPN), because then anyone who can reach it can change your plugins' settings. Secrets of plugins with a schema stay hidden either way, but the raw JSON editor shows values as stored, so it stays off until IPCPassword is set."
+			},
+			"InjectMenuEntry": {
+				"type": "boolean",
+				"default": true,
+				"title": "Add a sidebar entry to ASF's web interface",
+				"description": "On by default: ASF-ui gets a \"Plugin settings\" entry under Configuration that opens this page inside it. ASF-ui has no extension point for plugins, so the host adds one script tag to its index.html. Turn it off if the entry does not appear or breaks after an ASF-ui update; the page stays at /plugin-config/. Takes effect after ASF restarts."
 			}
 		}
 	}

@@ -28,7 +28,8 @@ internal sealed class MenuEntryStartupFilter : IStartupFilter {
 		return (headEnd < 0) || html.Contains(ScriptTag, StringComparison.Ordinal) ? null : html.Insert(headEnd, ScriptTag);
 	}
 
-	// The trimmed ASF has no Path.HasExtension, so the last segment is looked at by hand
+	// The trimmed ASF has no Path.HasExtension, so the last segment is looked at by hand. A route with a dot in its last
+	// segment counts as a file: loaded directly, it gets no script tag and so no sidebar entry, which is the cheap failure
 	private static bool HasExtension(string? path) => path is not null && path.LastIndexOf('.', StringComparison.Ordinal) > path.LastIndexOf('/', StringComparison.Ordinal);
 
 	internal static async Task Inject(HttpContext context, RequestDelegate next) {

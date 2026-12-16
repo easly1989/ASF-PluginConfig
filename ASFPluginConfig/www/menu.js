@@ -106,7 +106,8 @@
 
 	// Any other entry puts ASF-ui's own view back; clicks are caught on the way down, before the router handles them
 	document.addEventListener("click", event => {
-		if (frame && event.target instanceof Element && event.target.closest(".navigation-link:not([data-plugin-config])")) close();
+		if (!frame || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+		if (event.target instanceof Element && event.target.closest(".navigation-link:not([data-plugin-config])")) close();
 	}, true);
 	window.addEventListener("resize", size);
 

@@ -114,6 +114,9 @@ With the opt-in on, the page shows a banner, and the raw JSON card is hidden (le
 
 ## For plugin authors: the schema contract
 
+New to this? [docs/PLUGIN-AUTHORS.md](docs/PLUGIN-AUTHORS.md) walks through adding a form to a plugin step by step, with
+ASF-Notifier as the example. This section and the next are the reference.
+
 Your plugin keeps reading its settings as it does today, from `OnASFInit` and `OnBotInitModules`. To get a form, embed one
 JSON file in your DLL. You need no code change and no shared assembly.
 
@@ -157,7 +160,7 @@ What the document must contain:
 - `title` and `description`: optional. `title` falls back to `configKey`.
 - `$schema`: allowed, and ignored.
 
-Keywords inside a schema; anything else makes the host ignore your schema and log why:
+Keywords inside a schema; anything else, such as `additionalProperties`, `pattern` or `oneOf`, makes the host ignore your whole schema and log why:
 
 | Keyword | Applies to |
 |---|---|

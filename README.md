@@ -307,8 +307,9 @@ step, so a reader sees the old or the new content, never half of it; but when th
 into a container the host rewrites it in place, so a `live` plugin that reads right after a change must retry once,
 after a short delay, on a `JsonException`.
 
-- **One place.** Read the settings from this file only, as the base of your plugin: it must work with this host
-  installed or not, so the file is the single source, also for a user who writes it by hand on a first install. Do not
+- **One place.** This file is the only place your plugin stores its settings, as the base of your plugin: it must work
+  with this host installed or not, so the file is the single source, also for a user who writes it by hand on a first
+  install. Do not
   fall back to a key in `ASF.json` or in a bot config, which the raw editor refuses and which IPC would serve; if you
   find one there, log a warning that names the key (never a value) and tell the user to move it into the file.
 - **Precedence.** Read each setting from an environment variable first, then from this file. The host cannot see

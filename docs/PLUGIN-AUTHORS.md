@@ -93,16 +93,16 @@ public Task OnASFInit(IReadOnlyDictionary<string, JsonElement>? additionalConfig
 `OnBotInitModules` receives the same kind of dictionary for each bot.
 
 With `file`, copy the reader from the README's [settings file section](../README.md#for-plugin-authors-a-settings-file-of-your-own)
-and call it from the same two methods. The file is the only place your plugin reads its settings from. It does not
+and call it from the same two methods. The file is the only place your plugin stores its settings (an environment variable may still override a field). It does not
 depend on this host: a user who installs only your plugin writes `config/plugins/<AssemblyName>.json` by hand, and
 your README's Quick start says so. ASF-Notifier does exactly this in
 [`SettingsFile.cs`](https://github.com/easly1989/ASF-Notifier/blob/main/ASFNotifier/SettingsFile.cs): it reads
-`config/plugins/ASFNotifier.json` and nothing else. An `ASFNotifier` key left in `ASF.json` is ignored and logs a
-warning that names the key, never a value. Its token also comes from an environment variable first when one is set,
+`config/plugins/ASFNotifier.json` and no other file. An `ASFNotifier` key left in `ASF.json` or in a bot config is
+ignored and logs a warning that names the key, never a value. Its token also comes from an environment variable first when one is set,
 which the field's `description` says, because the host cannot see environment variables.
 
 If your plugin had settings in `ASF.json` before you moved to `file`, the form starts empty, because the host shows
-the file, not the old key, and the first save writes the file whole. Say in your changelog and README that the old
+the file, not the old key, and each save writes one scope (global, or one bot) into the file. Say in your changelog and README that the old
 object goes under `global` (and each bot's under `bots.<name>`) in the new file, and that the old keys are deleted.
 
 ## 5. Try it

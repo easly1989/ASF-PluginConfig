@@ -77,8 +77,8 @@ Add this to your `.csproj`. The `LogicalName` is fixed: the host looks for exact
 
 ## 4. Read the settings in your plugin
 
-With `asf-json`, ASF already passes your key to the two methods you may have today. Read `ConfigKey` from the
-dictionary, as you do now:
+With `asf-json`, ASF already passes your key to the two methods you may have today. Read your `configKey` from the
+dictionary, as the snippet does:
 
 ```csharp
 public Task OnASFInit(IReadOnlyDictionary<string, JsonElement>? additionalConfigProperties = null, CancellationToken cancellationToken = default) {
@@ -124,10 +124,10 @@ schema: copy it when you want to experiment without touching your own plugin.
 | `boolean` with a `default` | a checkbox |
 | `boolean` without a `default` | *Not set / Yes / No*. *Not set* leaves the key out, which suits a bot value that inherits the global one |
 | `enum` | a drop-down list |
-| `array` of strings or numbers | a text area, one value per line |
+| `array` of strings, numbers or booleans | a text area, one value per line |
 | `object` inside `properties` | a group with its title as the heading, which nests |
 | `required` | *(required)* in the label, and the save is refused while the field is empty |
-| `default` | *Default: x* in the box, shown when the field is empty |
+| `default` | a text or number box shows *Default: x* as a placeholder; a checkbox starts at it; a drop-down labels the empty choice *Default (x)* |
 
 Saving checks the value against your schema first and writes nothing until every field passes. Empty optional fields
 are left out of the file, so your plugin's own defaults apply. Keys your schema does not know are kept as they are.

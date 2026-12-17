@@ -375,19 +375,41 @@ function pluginPath(plugin) {
 	return `PluginConfig/Plugins/${encodeURIComponent(plugin.ConfigKey)}`;
 }
 
+// A plugin with file storage saves to config/plugins/<Assembly>.json; "live" plugins apply it themselves, the others
+// need ASF to restart (or stop, when AutoRestart is off)
+function fileNotes(plugin) {
+	const file = `config/plugins/${plugin.Assembly}.json`;
+
+	if (plugin.Reload === "live") {
+		return { before: `Saving writes ${file}, and ${plugin.Title} applies it without restarting ASF.`, after: `Saved to ${file}. ${plugin.Title} applies it without restarting ASF.`, reload: true };
+	}
+
+	return host.AutoRestart
+		? { before: `Saving writes ${file}, and ASF restarts to apply it.`, after: `Saved to ${file}. ASF is restarting to apply it.` }
+		: { before: `Saving writes ${file}, and ASF stops (AutoRestart is off), so start it again to apply the change.`, after: `Saved to ${file}. ASF is stopping; start it again to apply the change.` };
+}
+
 // ASF restarts after any ASF.json change, or stops when AutoRestart is off
-function globalNotes() {
+function globalNotes(plugin) {
+	if (plugin?.Storage === "file") {
+		return fileNotes(plugin);
+	}
+
 	return host.AutoRestart
 		? { before: "Saving writes ASF.json, and ASF restarts to apply it.", after: "Saved to ASF.json. ASF is restarting to apply it." }
 		: { before: "Saving writes ASF.json, and ASF stops (AutoRestart is off), so start it again to apply the change.", after: "Saved to ASF.json. ASF is stopping; start it again to apply the change." };
 }
 
-function botNotes(bot) {
+function botNotes(bot, plugin) {
+	if (plugin?.Storage === "file") {
+		return fileNotes(plugin);
+	}
+
 	return { before: `Saving writes config/${bot}.json, and ASF restarts that bot to apply it.`, after: `Saved to config/${bot}.json. ASF is restarting ${bot} to apply it.`, reload: true };
 }
 
 function globalEditor(plugin) {
-	const notes = globalNotes();
+	const notes = globalNotes(plugin);
 
 	return section("Global settings", plugin, body => loadForm(body, `${pluginPath(plugin)}/Global`, schemaEditor(plugin.Global), notes));
 }
@@ -423,7 +445,7 @@ function botEditor(plugin) {
 
 		const picked = () => {
 			const bot = picker.value;
-			return loadForm(formHost, `${pluginPath(plugin)}/Bots/${encodeURIComponent(bot)}`, schemaEditor(plugin.Bot), botNotes(bot));
+			return loadForm(formHost, `${pluginPath(plugin)}/Bots/${encodeURIComponent(bot)}`, schemaEditor(plugin.Bot), botNotes(bot, plugin));
 		};
 
 		picker.addEventListener("change", () => picked().catch(reportError));

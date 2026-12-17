@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2.0.0.0 - 2026-12-17
 
 Built against ASF 7.0.0.12 and the .NET 11 SDK. Requires ASF 7.0.0.12 or later; ASF 6 is no longer supported.
 
@@ -8,10 +8,17 @@ Built against ASF 7.0.0.12 and the .NET 11 SDK. Requires ASF 7.0.0.12 or later; 
 
 - A "Plugin settings" entry in ASF-ui's sidebar, under Configuration, that opens this page inside ASF-ui. ASF-ui has no extension point, so the host adds one script tag to its `index.html` (`InjectMenuEntry` in the `ASFPluginConfig` key of `ASF.json`, on by default, turns it off). The page may now be framed by its own origin and still refuses every other.
 
+- A step-by-step guide for plugin authors, [docs/PLUGIN-AUTHORS.md](docs/PLUGIN-AUTHORS.md): where to save the settings, which schema keywords the host accepts, how the form is built, with ASF-Notifier as the worked example. The README opens with the plugin icon, a recap and the support links.
+
 ### Changed
 
 - Breaking: ASF 6 is no longer supported.
 - `OnLoaded` and `OnASFInit` take the cancellation token that ASF 7 passes.
+- The sidebar entries stay on one line: a long name is cut with an ellipsis and shows in full as a tooltip.
+
+### Fixed
+
+- The save note named `ASF.json` for every plugin. For a plugin with file storage it now names `config/plugins/<AssemblyName>.json`, and says whether the plugin applies the change live or needs an ASF restart.
 
 ## 1.1.0.0 - 2026-11-05
 

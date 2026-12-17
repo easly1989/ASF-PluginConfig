@@ -535,7 +535,10 @@ function railLink(card, id, label, tile) {
 	dot.hidden = true;
 	dot.title = "Unsaved changes";
 	dot.append(Object.assign(document.createElement("span"), { className: "visually-hidden", textContent: " (unsaved changes)" }));
-	link.append(...(tile ? [tile.cloneNode(true)] : []), label, dot);
+	// One line, cut with an ellipsis when it does not fit; the full name is the tooltip
+	const text = Object.assign(document.createElement("span"), { className: "rail-label", textContent: label });
+	link.title = label;
+	link.append(...(tile ? [tile.cloneNode(true)] : []), text, dot);
 	const item = document.createElement("li");
 	item.append(link);
 	rail.firstElementChild.append(item);

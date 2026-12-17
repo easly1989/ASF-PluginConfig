@@ -1,6 +1,6 @@
 {
 	"configKey": "ASFPluginConfig",
-	"title": "Plugin config (this page)",
+	"title": "Plugin config",
 	"description": "Settings of the plugin that serves this page.",
 	"global": {
 		"type": "object",

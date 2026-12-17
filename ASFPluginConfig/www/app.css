@@ -193,7 +193,18 @@ h1 {
 	border-color: var(--accent);
 }
 
+#rail li {
+	flex: none;
+}
+
+#rail .rail-label {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
 #rail .tile {
+	flex: none;
 	width: 1.75rem;
 	height: 1.75rem;
 	border-radius: 0.5rem;
@@ -203,6 +214,7 @@ h1 {
 .dot {
 	width: 0.5rem;
 	height: 0.5rem;
+	flex: none;
 	margin-left: auto;
 	border-radius: 50%;
 	background: var(--warning-fg);
@@ -223,11 +235,6 @@ h1 {
 	#rail ul {
 		flex-direction: column;
 		overflow: visible;
-	}
-
-	#rail a {
-		white-space: normal;
-		overflow-wrap: anywhere;
 	}
 }
 

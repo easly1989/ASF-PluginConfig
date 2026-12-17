@@ -155,3 +155,11 @@ It follows this guide end to end:
   of step 4, called from `OnASFInit` and `OnBotInitModules`.
 - A test in its suite checks every keyword of the schema against the list the host accepts, so a schema the host would
   ignore fails the build instead of reaching users.
+
+Its global settings, with the Matrix access token stored (its value is never sent back):
+
+<img src="https://github.com/easly1989/ASF-PluginConfig/blob/1e3b5c85782bd9da9086a344721cd112be6948af/43/notifier-global-light.png?raw=true" alt="ASF-Notifier's global settings form: Enabled, the Matrix group with a stored access token, a number field and the Events group" width="420">
+
+The settings of one bot, where each event can be left unset to inherit the global value:
+
+<img src="https://github.com/easly1989/ASF-PluginConfig/blob/1e3b5c85782bd9da9086a344721cd112be6948af/43/notifier-bot-light.png?raw=true" alt="ASF-Notifier's per-bot form with a bot picker and the Events group" width="420">

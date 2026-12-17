@@ -1,4 +1,32 @@
-# ASF-PluginConfig
+<p align="center">
+  <img src="docs/icon.svg" alt="" width="96" height="96" />
+</p>
+
+<h1 align="center">ASF-PluginConfig</h1>
+
+<p align="center">
+  <b>One page to edit the settings of your ArchiSteamFarm plugins.</b>
+</p>
+
+<p align="center">
+  Made by <a href="https://easly1989.github.io/">Carlo Ruggiero</a> ·
+  <a href="https://easly1989.github.io/asf-plugins.html">More ASF plugins</a> ·
+  <a href="https://easly1989.github.io/donate.html">Support the work</a>
+</p>
+
+<p align="center">
+  <a href="https://easly1989.github.io/"><img src="https://img.shields.io/badge/Website-easly1989.github.io-2457D6" alt="Website" /></a>
+  <a href="https://github.com/easly1989/ASF-PluginConfig/releases/latest"><img src="https://img.shields.io/github/v/release/easly1989/ASF-PluginConfig" alt="Latest release" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-blue.svg" alt="License: Apache 2.0" /></a>
+</p>
+
+<p align="center">
+  <a href="https://buymeacoffee.com/easly1989"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?logo=buymeacoffee&logoColor=black" alt="Buy me a coffee" /></a>
+  <a href="https://paypal.me/carloruggiero"><img src="https://img.shields.io/badge/Donate-PayPal-00457C?logo=paypal&logoColor=white" alt="Donate via PayPal" /></a>
+  <a href="https://buy.stripe.com/8x26oAeqA7h6dPk80hfbq00"><img src="https://img.shields.io/badge/Donate-Stripe-635BFF?logo=stripe&logoColor=white" alt="Donate via Stripe" /></a>
+  <a href="https://liberapay.com/amon2126/donate"><img src="https://img.shields.io/badge/Donate-Liberapay-F6C915?logo=liberapay&logoColor=black" alt="Donate via Liberapay" /></a>
+  <a href="https://github.com/sponsors/easly1989"><img src="https://img.shields.io/badge/Sponsor-GitHub-EA4AAA?logo=githubsponsors&logoColor=white" alt="Sponsor on GitHub" /></a>
+</p>
 
 An [ArchiSteamFarm](https://github.com/JustArchiNET/ArchiSteamFarm) (ASF) plugin that gives one page to edit the
 configuration of other installed plugins. Each plugin that wants a form embeds a JSON Schema in its DLL; the host
